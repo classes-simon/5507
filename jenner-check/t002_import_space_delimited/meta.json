@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_import_space_delimited",
+  "source_file": "module02/src/code-02-01-import-space-delimited.sas",
+  "source_blob_sha": "313268021da77400231a00f8ac0ef05e79652846",
+  "source_commit": "ab6a59000b76f03bd0bdae6db0515998739e891f",
+  "notes": "Space-delimited import of space-delimited.txt; the 5 raw rows are inlined as datalines, ods pdf and path statements removed."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_string_to_numeric_double_question",
+  "source_file": "module02/src/code-02-09-import-string-to-numeric.sas",
+  "source_blob_sha": "0e62c8d71b6e804d4b45807ae5ad492d85256e43",
+  "source_commit": "ab6a59000b76f03bd0bdae6db0515998739e891f",
+  "notes": "Data step part with firstobs=2 and the ?? input modifier; raw rows of string-to-numeric.txt inlined as datalines; the proc import step is omitted."
+}

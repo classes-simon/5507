@@ -1,0 +1,8 @@
+                                                First three rows of data
+
+                                               Obs    x           y     z
+
+                                                1     Alpha       4     8
+                                                2     Bravo       8     .
+                                                3     Charlie    12    24
+

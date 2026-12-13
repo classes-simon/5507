@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_import_fixed_width",
+  "source_file": "module02/src/code-02-06-import-fixed-width.sas",
+  "source_blob_sha": "21498f376a0659701dc956ed508f4816b866b0f8",
+  "source_commit": "ab6a59000b76f03bd0bdae6db0515998739e891f",
+  "notes": "Fixed-width column input of fixed-width.txt; the 5 raw rows are inlined as datalines, ods pdf and path statements removed."
+}

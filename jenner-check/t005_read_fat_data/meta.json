@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_read_fat_data",
+  "source_file": "module03/src/code-03-01-read-fat-data.sas",
+  "source_blob_sha": "c26129be9408f3102201ecd533ec0be4a76a2261",
+  "source_commit": "ab6a59000b76f03bd0bdae6db0515998739e891f",
+  "notes": "Reads fat data (first 30 rows of fat.txt inlined as datalines), labels, proc print, proc means, sort; paths and ods printer statements removed."
+}

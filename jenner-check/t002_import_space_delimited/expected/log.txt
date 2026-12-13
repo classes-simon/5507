@@ -1,0 +1,40 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          * import-space-delimited.sas
+5            written by Steve Simon
+6            2019-07-01;
+7
+8          ********* ********* ********* ********* *********;
+9          * A simple program to import a space delimited
+10           file into SAS;
+11
+12         libname module01 ".";
+NOTE: Library MODULE01 assigned path=..
+13
+14         data module01.space_delimited;
+15           infile datalines delimiter=" ";
+16           input x y z;
+17         datalines;
+23         ;
+24         run;
+
+NOTE: The data set MODULE01.SPACE_DELIMITED has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         proc print
+27             data=module01.space_delimited(obs=2);
+28           title1 "First two rows of data";
+29         run;
+
+NOTE: There were 2 observations read from the data set MODULE01.SPACE_DELIMITED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_first_sas_program",
+  "source_file": "module01/src/code-01-01-my-first-sas-program.sas",
+  "source_blob_sha": "10533c4e6d921047e4068b2cc56672e50a24c8fa",
+  "source_commit": "ab6a59000b76f03bd0bdae6db0515998739e891f",
+  "notes": "Original unmodified. Creates a 3-row data set inline and prints the first row."
+}
