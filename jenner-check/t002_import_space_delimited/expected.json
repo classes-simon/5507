@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-13T06:51:03.772544Z",
+  "_captured_run_id": "r_c9873b77695b4f66914d4c438a0b8a93",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MODULE01.SPACE_DELIMITED has 5 observations and 3 variables.",
+    "NOTE: There were 2 observations read from the data set MODULE01.SPACE_DELIMITED."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

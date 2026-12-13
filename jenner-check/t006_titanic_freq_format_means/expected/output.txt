@@ -1,0 +1,195 @@
+                                                                                                                       1
+
+            Obs    Name                                                  PClass    Age    Sex       Survived
+
+              1    Allen, Miss Elisabeth Walton                           1st      29     female        1
+              2    Brady, Mr John Bertram                                 1st      41     male          0
+              3    Colley, Mr Edward Pomeroy                              1st      NA     male          0
+              4    Fortune, Miss Alice Elizabeth                          1st      24     female        1
+              5    Harris, Mrs Henry Birkhardt (Irene Wallach)            1st      36     female        1
+              6    Lingrey, Mr Edward                                     1st      NA     male          0
+              7    Payne, Mr Vivian Ponsonby                              1st      22     male          0
+              8    Simonius-Blumer, Col Alfons                            1st      56     male          1
+              9    Thorne, Mr George (alias of: Mr George Rosenshine)     1st      46     male          0
+             10    Daniels, Ms Sarah                                      1st      NA     female        1
+
+
+                                                                                                                       2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              PClass    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              1st             10       25.00            10        25.00
+                              2nd              9       22.50            19        47.50
+                              3rd             21       52.50            40       100.00
+
+                                                                 Cumulative    Cumulative
+                              Sex       Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              female          19       47.50            19        47.50
+                              male            21       52.50            40       100.00
+
+                                                                  Cumulative    Cumulative
+                             Survived    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0          24       60.00            24        60.00
+                                    1          16       40.00            40       100.00
+
+                                                                                                                       3
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : age_c
+
+                       N    N Miss            Mean         Std Dev         Minimum         Maximum
+                      ----------------------------------------------------------------------------
+                      23        17      28.5434783      12.6319518       1.5000000      56.0000000
+                      ----------------------------------------------------------------------------
+
+
+                                                                                                                       4
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             Survived    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             No                24       60.00            24        60.00
+                             Yes               16       40.00            40       100.00
+
+                                                                                                                       5
+
+                                          Obs    Survived    COUNT    PERCENT
+
+                                           1         No        24        60
+                                           2        Yes        16        40
+
+
+                                                                                                                       6
+
+                                                   The FREQ Procedure
+
+                                                Table of Sex by Survived
+
+                                          Sex       Survived
+
+                                          Frequency|
+                                          Row Pct  |No      |Yes     |  Total
+                                          ---------+--------+--------+
+                                          female   |      7 |     12 |     19
+                                                   |  36.84 |  63.16 |
+                                          ---------+--------+--------+
+                                          male     |     17 |      4 |     21
+                                                   |  80.95 |  19.05 |
+                                          ---------+--------+--------+
+                                          Total          24       16       40
+
+
+                                                                                                                       7
+
+---------------------------------------------------- age_cat=adult -----------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : age_c
+
+                                                   Minimum         Maximum
+                                              ----------------------------
+                                                22.0000000      56.0000000
+                                              ----------------------------
+
+
+--------------------------------------------------- age_cat=missing ----------------------------------------------------
+
+                                               Analysis Variable : age_c
+
+                                                   Minimum         Maximum
+                                              ----------------------------
+                                                         .               .
+                                              ----------------------------
+
+
+--------------------------------------------------- age_cat=teenager ---------------------------------------------------
+
+                                               Analysis Variable : age_c
+
+                                                   Minimum         Maximum
+                                              ----------------------------
+                                                20.0000000      20.0000000
+                                              ----------------------------
+
+
+--------------------------------------------------- age_cat=toddler ----------------------------------------------------
+
+                                               Analysis Variable : age_c
+
+                                                   Minimum         Maximum
+                                              ----------------------------
+                                                 1.5000000       2.0000000
+                                              ----------------------------
+
+
+                                                                                                                       8
+
+--------------------------------------------------- age_cat=toddler ----------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : age_c
+
+                                                   Minimum         Maximum
+                                              ----------------------------
+                                                 1.5000000       2.0000000
+                                              ----------------------------
+
+
+--------------------------------------------------- age_cat=teenager ---------------------------------------------------
+
+                                               Analysis Variable : age_c
+
+                                                   Minimum         Maximum
+                                              ----------------------------
+                                                20.0000000      20.0000000
+                                              ----------------------------
+
+
+---------------------------------------------------- age_cat=adult -----------------------------------------------------
+
+                                               Analysis Variable : age_c
+
+                                                   Minimum         Maximum
+                                              ----------------------------
+                                                22.0000000      56.0000000
+                                              ----------------------------
+
+
+--------------------------------------------------- age_cat=unknown ----------------------------------------------------
+
+                                               Analysis Variable : age_c
+
+                                                   Minimum         Maximum
+                                              ----------------------------
+                                                         .               .
+                                              ----------------------------
+
+
+                                                                                                                       9
+
+                                                   The FREQ Procedure
+
+                                             Table of PClass by first_class
+
+                                          PClass     first_class
+
+                                          Frequency|No      |Yes     |  Total
+                                          ---------+--------+--------+
+                                          1st      |      0 |     10 |     10
+                                          ---------+--------+--------+
+                                          2nd      |      9 |      0 |      9
+                                          ---------+--------+--------+
+                                          3rd      |     21 |      0 |     21
+                                          ---------+--------+--------+
+                                          Total          30       10       40
+

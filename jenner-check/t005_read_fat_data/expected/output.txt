@@ -1,0 +1,38 @@
+                                          The first ten rows and five columns                                          1
+                                                  of the fat data set
+
+                                                     fat_    fat_
+                                      Obs    case      b       s      dens     age
+
+                                        1      1     12.6    12.3    1.0708     23
+                                        2      2      6.9     6.1    1.0853     22
+                                        3      3     24.6    25.3    1.0414     22
+                                        4      4     10.9    10.4    1.0751     26
+                                        5      5     27.8    28.7    1.0340     24
+                                        6      6     20.6    20.9    1.0502     24
+                                        7      7     19.0    19.2    1.0549     26
+                                        8      8     12.8    12.4    1.0704     25
+                                        9      9      5.1     4.1    1.0900     25
+                                       10     10     12.0    11.7    1.0722     23
+
+
+                                          Simple descriptive statistics for ht                                         2
+                                            Notice the unusual minimum value
+
+                                                  The MEANS Procedure
+
+                                         Analysis Variable : ht Height (inches)
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30      68.9583333       7.9735780      29.5000000      76.0000000
+                           ------------------------------------------------------------------
+
+
+                                              The row with the smallest ht                                             3
+
+             fat_ fat_
+    Obs case   b    s   dens age  wt  ht   bmi  ffw  neck chest abdomen  hip  thigh knee ankle biceps forearm wrist
+
+     1   42  31.7 32.9 1.025  44 205 29.5 29.9 140.1 36.6  106   104.3  115.5  70.6 42.5  23.7  33.6    28.7   17.4
+

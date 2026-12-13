@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_titanic_freq_format_means",
+  "source_file": "module04/src/lecture-example-code-04.sas",
+  "source_blob_sha": "9087eeb99a617702a0fac22db19a366f8bb7d3be",
+  "source_commit": "ab6a59000b76f03bd0bdae6db0515998739e891f",
+  "notes": "Steps 3-15 of the lecture on a 40-row sample of titanic_v00.txt inlined as a data step in place of proc import; paths and ods pdf removed."
+}

@@ -1,0 +1,7 @@
+                                                 First two rows of data            06:50 Sunday, December 13, 2026     1
+
+                                                  Obs    x     y     z
+
+                                                   1     4     8    40
+                                                   2     8    16    80
+

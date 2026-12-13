@@ -1,0 +1,421 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          * lecture-example-code-04.sas (steps 3 to 15)
+5            written by Steve Simon
+6            October 22, 2018;
+7
+8          options papersize=(8in 4in) nodate;
+NOTE: Option PAPERSIZE changed to 8IN 4IN.
+9
+10         libname intro ".";
+NOTE: Library INTRO assigned path=..
+11
+12         data intro.titanic;
+13           infile datalines dlm='09'x dsd truncover;
+14           length Name $60 PClass $3 Age $4 Sex $6;
+15           input Name PClass Age Sex Survived;
+16         datalines;
+57         ;
+58         run;
+
+NOTE: The data set INTRO.TITANIC has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         ********* ********* ********* *********
+61         3. First ten lines, proc print
+62
+63         If you look at the first few rows of
+64         data, you will see that the import went
+65         reasonably well. It is not always this
+66         easy. Do take notice that age is left
+67         justified. It is caused by a number of
+68         "NA" codes for missing values. You
+69         don't see it here, but if you print a
+70         few more observations, you can see the
+71         "NA" values. It would have been easier
+72         to anticipate these ahead of time, but
+73         We'll fix things up after the fact.
+74         ********* ********* ********* *********;
+75
+76         proc print
+77             data=intro.titanic(obs=10);
+78           title1 " ";
+79         run;
+
+NOTE: There were 10 observations read from the data set INTRO.TITANIC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         ********* ********* ********* *********
+82         4. Counts, proc freq
+83
+84         For any categorical variables, your
+85         first step is to get frequency counts.
+86         ********* ********* ********* *********;
+87
+88         proc freq
+89             data=intro.titanic;
+90           tables PClass Sex Survived;
+91         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         ********* ********* ********* *********
+94         5. Convert string to numeric, data step
+95
+96         For the one continuous variable (age)
+97         you need to convert the code "NA" to
+98         the SAS missing value code, which is a
+99         dot. The easiest way to do this is to
+100        force the data to numeric with a simple
+101        arithmetic equation like adding a zero.
+102        But you get a warning message for each
+103        occurence of NA, which can get tedious.
+104        The input function with two question
+105        marks avoids this issue.
+106        ********* ********* ********* *********;
+107
+108        data intro.titanic;
+109          set intro.titanic;
+110          age_c = input(age, ?? 8.);
+111        run;
+
+NOTE: There were 40 observations read from the data set INTRO.TITANIC.
+NOTE: The data set INTRO.TITANIC has 40 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+112
+113        proc means
+114            n nmiss mean std min max
+115            data=intro.titanic;
+116          var age_c;
+117        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+118
+119        ********* ********* ********* *********
+120        6. Using proc format to code categorical data
+121
+122        For variables like Survived which are
+123        numbers, but the numbers represent a
+124        particular category, you can document
+125        this using a format statement.
+126        ********* ********* ********* *********;
+127
+128        proc format;
+129          value f_survived
+130            0 = "No"
+131        	1 = "Yes";
+132        run;
+NOTE: Format F_SURVIVED has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133
+134        proc freq
+135            data=intro.titanic;
+136          tables Survived;
+137          format Survived f_survived.;
+138        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140        ********* ********* ********* *********
+141        7. Bar charts, proc sgplot
+142
+143        I don't normally like bar charts, but
+144        they do have their uses.
+145        ********* ********* ********* *********;
+146
+147        proc sgplot
+148            data=intro.titanic;
+149          vbar Survived;
+150          format Survived f_survived.;
+151        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.13 seconds
+      
+
+152
+153        ********* ********* ********* *********
+154        8. Percentages for bar chart
+155
+156        Getting percentages is a bit tricky. You
+157        have to run proc freq and output the
+158        results to a new data file, pct_survived.
+159        I am using the noprint option, because
+160        I only want the percentages for internal
+161        use. It wouldn't have hurt anything to
+162        print out a bit extra, but I want to
+163        encourage you to limit the amount of
+164        output that you present to a consulting
+165        client.
+166
+167        Note the yaxis maxx=100 statement which
+168        expands the upper limit of the y axis
+169        to 100%.
+170        ********* ********* ********* *********;
+171
+172        proc freq
+173            data=intro.titanic;
+174          tables Survived / noprint out=pct_survived;
+175        run;
+NOTE: The data set WORK.PCT_SURVIVED has 2 observations and 3 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+176
+177        proc print
+178            data=pct_survived;
+179          format Survived f_survived.;
+180        run;
+
+NOTE: There were 2 observations read from the data set WORK.PCT_SURVIVED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+181
+182        proc sgplot
+183            data=pct_survived;
+184          vbar Survived / response=Percent;
+185          yaxis max=100;
+186          format Survived f_survived.;
+187        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+188
+189        ********* ********* ********* *********
+190        9. Crosstabulation
+191
+192        To examine relationships among
+193        categorical variables use a two
+194        dimensional crosstabulation.
+195        ********* ********* ********* *********;
+196
+197        proc freq
+198            data=intro.titanic;
+199          tables Sex*Survived / nocol nopercent;
+200          format Survived f_survived.;
+201        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+202
+203        ********* ********* ********* *********
+204        10. Converting a continuous variable to categorical
+205
+206        If you want to create categories from a
+207        continuous variable, use a series of
+208
+209          if - then - else
+210
+211        statements
+212        ********* ********* ********* *********;
+213
+214        data age_categories;
+215          set intro.titanic;
+216          if age_c = .
+217            then age_cat = "missing ";
+218          else if age_c < 6
+219            then age_cat = "toddler ";
+220          else if age_c < 13
+221            then age_cat = "pre-teen";
+222          else if age_c < 21
+223            then age_cat = "teenager";
+224          else age_cat   = "adult   ";
+225        run;
+
+NOTE: There were 40 observations read from the data set INTRO.TITANIC.
+NOTE: The data set WORK.AGE_CATEGORIES has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+226
+227        ********* ********* ********* *********
+228        11. Quality check
+229
+230        Always cross check your results against
+231        the original variable.
+232        ********* ********* ********* *********;
+233
+234        proc sort
+235            data=age_categories;
+236          by age_cat;
+237        run;
+NOTE: There were 40 observations read from the data set WORK.AGE_CATEGORIES.
+NOTE: The data set WORK.AGE_CATEGORIES has 40 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+238
+239        proc means
+240            min max
+241            data=age_categories;
+242          by age_cat;
+243          var age_c;
+244        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+245
+246        ********* ********* ********* *********
+247        12. Controlling the display order
+248
+249        Notice that the order for age_cat is
+250        alphabetical, which is probably not
+251        what you want. You can control the
+252        order by using number codes and
+253        formats.
+254        ********* ********* ********* *********;
+255
+256        data age_codes;
+257          set intro.titanic;
+258          if age_c = .
+259            then age_cat = 9;
+260          else if age_c < 6
+261            then age_cat = 1;
+262          else if age_c < 13
+263            then age_cat = 2;
+264          else if age_c < 21
+265            then age_cat = 3;
+266          else age_cat = 4;
+267        run;
+
+NOTE: There were 40 observations read from the data set INTRO.TITANIC.
+NOTE: The data set WORK.AGE_CODES has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+268
+269        ********* ********* ********* *********
+270        13. With number codes, use proc format
+271
+272        Once  you have the number codes, assign
+273        an interpretable label using proc
+274        format.
+275        ********* ********* ********* *********;
+276
+277        proc format;
+278          value f_age
+279            1 = "toddler"
+280          	2 = "pre-teen"
+281          	3 = "teenager"
+282          	4 = "adult"
+283          	9 = "unknown";
+284        run;
+NOTE: Format F_AGE has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+285
+286        ********* ********* ********* *********
+287        14. Quality check
+288
+289        Here's the quality check again.
+290        ********* ********* ********* *********;
+291
+292        proc sort
+293            data=age_codes;
+294          by age_cat;
+295        run;
+NOTE: There were 40 observations read from the data set WORK.AGE_CODES.
+NOTE: The data set WORK.AGE_CODES has 40 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+296
+297        proc means
+298            min max
+299            data=age_codes;
+300          by age_cat;
+301          var age_c;
+302          format age_cat f_age.;
+303        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+304
+305        ********* ********* ********* *********
+306        15. Modifying a categorical variable
+307
+308        Here's another example where you
+309        compare First Class passengers to
+310        Second and Third class passengers
+311        combined.
+312        ********* ********* ********* *********;
+313
+314        data first_class;
+315          set intro.titanic;
+316          if PClass = "1st"
+317            then first_class = "Yes";
+318        	else first_class = "No";
+319        run;
+
+NOTE: There were 40 observations read from the data set INTRO.TITANIC.
+NOTE: The data set WORK.FIRST_CLASS has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+320
+321        proc freq
+322            data=first_class;
+323          table PClass*first_class /
+324            norow nocol nopercent;
+325        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+326

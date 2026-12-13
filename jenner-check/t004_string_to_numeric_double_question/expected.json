@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-13T06:51:03.833500Z",
+  "_captured_run_id": "r_1a872ef997e94e0490709a373733eadf",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MODULE01.STRING_TO_NUMERIC has 5 observations and 3 variables.",
+    "NOTE: There were 3 observations read from the data set MODULE01.STRING_TO_NUMERIC."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

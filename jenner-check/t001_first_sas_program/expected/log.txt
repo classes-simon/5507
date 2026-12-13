@@ -1,0 +1,29 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          * my-first-sas-program.sas
+5          written by Steve Simon;
+6
+7          data simple_example;
+8           input x y;
+9           cards;
+13         ;
+
+NOTE: The data set WORK.SIMPLE_EXAMPLE has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14         proc print
+15             data=simple_example(obs=1);
+16         title "First row of data";
+17         run;
+
+NOTE: There were 1 observations read from the data set WORK.SIMPLE_EXAMPLE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
